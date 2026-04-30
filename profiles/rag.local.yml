@@ -1,0 +1,9 @@
+include:
+  - ../compose/base/network.compose.yml
+  - ../compose/inference/ollama.compose.yml
+  - ../compose/inference/open-webui.compose.yml
+  - ../compose/rag/qdrant.compose.yml
+  - ../compose/rag/postgres-pgvector.compose.yml
+  - ../compose/rag/redis.compose.yml
+  - ../compose/rag/minio.compose.yml
+  - ../compose/rag/rag-api.compose.yml

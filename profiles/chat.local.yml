@@ -1,0 +1,4 @@
+include:
+  - ../compose/base/network.compose.yml
+  - ../compose/inference/ollama.compose.yml
+  - ../compose/inference/open-webui.compose.yml

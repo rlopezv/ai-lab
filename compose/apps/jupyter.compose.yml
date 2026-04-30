@@ -1,0 +1,21 @@
+services:
+  jupyter:
+    image: quay.io/jupyter/pytorch-notebook:latest
+    container_name: ai-lab-jupyter
+    restart: unless-stopped
+    ports:
+      - "${JUPYTER_PORT}:8888"
+    environment:
+      - JUPYTER_TOKEN=${JUPYTER_TOKEN}
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - ./examples:/home/jovyan/examples
+      - ${MODELS_DIR}/hf-cache:/home/jovyan/.cache/huggingface
+    networks:
+      - ai-lab-net
+    gpus: all
+
+networks:
+  ai-lab-net:
+    external: true
+    name: ${AI_LAB_NETWORK}

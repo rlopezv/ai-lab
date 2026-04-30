@@ -1,0 +1,6 @@
+include:
+  - ../compose/base/network.compose.yml
+  - ../compose/monitoring/prometheus.compose.yml
+  - ../compose/monitoring/grafana.compose.yml
+  - ../compose/monitoring/cadvisor.compose.yml
+  - ../compose/monitoring/dcgm-exporter.compose.yml

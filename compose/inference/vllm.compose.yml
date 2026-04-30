@@ -1,0 +1,29 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: ai-lab-vllm
+    restart: unless-stopped
+    ports:
+      - "${VLLM_PORT}:8000"
+    volumes:
+      - ${MODELS_DIR}/hf-cache:/root/.cache/huggingface
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN:-}
+    command:
+      - --model
+      - Qwen/Qwen2.5-1.5B-Instruct
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --gpu-memory-utilization
+      - "0.85"
+    ipc: host
+    gpus: all
+    networks:
+      - ai-lab-net
+
+networks:
+  ai-lab-net:
+    external: true
+    name: ${AI_LAB_NETWORK}

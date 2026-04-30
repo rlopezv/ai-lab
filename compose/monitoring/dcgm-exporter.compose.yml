@@ -1,0 +1,17 @@
+services:
+  dcgm-exporter:
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:latest
+    container_name: ai-lab-dcgm-exporter
+    restart: unless-stopped
+    ports:
+      - "9400:9400"
+    cap_add:
+      - SYS_ADMIN
+    gpus: all
+    networks:
+      - ai-lab-net
+
+networks:
+  ai-lab-net:
+    external: true
+    name: ${AI_LAB_NETWORK}

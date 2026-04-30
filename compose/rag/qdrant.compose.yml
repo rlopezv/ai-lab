@@ -1,0 +1,16 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: ai-lab-qdrant
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_PORT}:6333"
+    volumes:
+      - ${DATA_DIR}/qdrant:/qdrant/storage
+    networks:
+      - ai-lab-net
+
+networks:
+  ai-lab-net:
+    external: true
+    name: ${AI_LAB_NETWORK}

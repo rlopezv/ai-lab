@@ -1,0 +1,4 @@
+include:
+  - ../compose/base/network.compose.yml
+  - ../compose/apps/jupyter.compose.yml
+  - ../compose/apps/mlflow.compose.yml
